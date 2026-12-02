@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-27",
+  "files": [
+    {
+      "path": "matlab/analyze_control.m",
+      "sha256": "f4156d91eff88a5c63267f7a6d3a6b28b64ac601ad1be68380b97c4c9ec23354"
+    },
+    {
+      "path": "matlab/compare_controllers.m",
+      "sha256": "a5a2a16343b2c2e3ebb016fcfa0d1a48152f1ca5de4a6ae365386a66b5c28a7f"
+    },
+    {
+      "path": "matlab/finish_simulation.m",
+      "sha256": "6efb1f25e3a54fd952e9b03b8a921d34da8ceb394414f6fd1b86eae1ba644c68"
+    },
+    {
+      "path": "matlab/initialize_model.m",
+      "sha256": "599a4fb81dd19a34aa08666e702153316994020affb7de082fb137adf0b6d16c"
+    },
+    {
+      "path": "matlab/linear_analysis.m",
+      "sha256": "a2e02c73f0865e97c44695d71d2a0104b4632557ffcb6acab102e0af10a33932"
+    },
+    {
+      "path": "matlab/orbital_reference.m",
+      "sha256": "b626e1858c71574a4b5da98654cbd5acace64ee68c32e7bb3e6b179b602956b3"
+    },
+    {
+      "path": "matlab/prepare_parameters.m",
+      "sha256": "eedcaf23c8a768a8e3c45fa52dceb9b5f21a5d71599989c45d986d365f9766a6"
+    },
+    {
+      "path": "matlab/quat_matrix.m",
+      "sha256": "d26886f881cd3d067574bb0f85588f76e9805d1a721725037367162bd785668e"
+    },
+    {
+      "path": "matlab/quat_product.m",
+      "sha256": "e428d2511dc684ea08be7bc8c5e3e42c94f279bbf804359cdc22ffc77ef7497d"
+    },
+    {
+      "path": "matlab/rotation_quaternion.m",
+      "sha256": "6b3dda079c8d2b69e8b0325f7aa5336b914fe7dff5dc05e53dcf5ad21fdf107f"
+    },
+    {
+      "path": "matlab/rpy_quaternion.m",
+      "sha256": "6e12abfff887e420806f529bd1d8eb9c3aa0f78e1b01ac560806b4da017df03a"
+    },
+    {
+      "path": "matlab/run_simulation.m",
+      "sha256": "0c54b98c8d8113772dd71d3413952492e6391cd01de26767d36216a4042d1170"
+    },
+    {
+      "path": "README.md",
+      "sha256": "eb4c58477d478f51fe78fb8ae7f77165b1eebe3e4e7a8f3a7d9117053d6840e2"
+    },
+    {
+      "path": "satellite_config.m",
+      "sha256": "d973063897f953a66e170cb46c880a82679a7808953ee3910a46b980b08ad3af"
+    },
+    {
+      "path": "Turksat_control_system.slx",
+      "sha256": "1ad6d10e15a26b6c0698f02f7764d857551dd49ca2790a9ec287e891f313bd4b"
+    },
+    {
+      "path": "Turksat_control_system_report.docx",
+      "sha256": "f1511d0c59f7548cd0cbd8a6968a2e1c2608265e1aa33633a41da03fc05aaf03"
+    },
+    {
+      "path": "Turksat_control_system_report_исправленный.docx",
+      "sha256": "71254390e302ad11224bcc0d160a32c2086578581ef2cc66369503aabbf0413c"
+    }
+  ]
+}

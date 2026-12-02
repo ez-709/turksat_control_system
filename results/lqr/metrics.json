@@ -1,0 +1,28 @@
+{
+  "controller": "LQR",
+  "final_error_deg": 4.0438034160085255E-9,
+  "final_relative_rate": 4.1506686050474219E-15,
+  "tail_rms_error_deg": 4.1350291414972116E-9,
+  "integrated_angle_error": 24.944159230683567,
+  "torque_squared_integral": 0.0731432484531616,
+  "max_motor_torque": [
+    0.04345919105192058,
+    0.0075867083341732639,
+    0.030246343733344051
+  ],
+  "max_wheel_speed": [
+    112.23320711266985,
+    20.108418802907703,
+    78.137373054829965
+  ],
+  "max_wheel_momentum": [
+    1.6161535190006717,
+    0.28955758924630148,
+    1.1251762858580137
+  ],
+  "quaternion_norm_error": 1.4376888568534696E-10,
+  "angular_momentum_balance_error": 2.0548405070471928E-10,
+  "orbit_relative_energy_drift": 8.6856422054637505E-10,
+  "geo_ecef_drift_m": 0.011515521404654694,
+  "positive_motor_work": 137.73861658906742
+}

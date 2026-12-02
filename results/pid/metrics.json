@@ -1,0 +1,28 @@
+{
+  "controller": "PID",
+  "final_error_deg": 1.0312126858552314E-7,
+  "final_relative_rate": 9.6660447316559244E-14,
+  "tail_rms_error_deg": 1.0540939381205874E-7,
+  "integrated_angle_error": 33.43685175357686,
+  "torque_squared_integral": 0.14080670361031614,
+  "max_motor_torque": [
+    0.06053970439043771,
+    0.010568332029629632,
+    0.042133455662245974
+  ],
+  "max_wheel_speed": [
+    151.2949206004831,
+    27.071157703642744,
+    105.32854210788093
+  ],
+  "max_wheel_momentum": [
+    2.1786405456101092,
+    0.389819796643632,
+    1.51672810045971
+  ],
+  "quaternion_norm_error": 3.3933056364787717E-10,
+  "angular_momentum_balance_error": 4.7794244581532871E-10,
+  "orbit_relative_energy_drift": 1.2656542480726785E-14,
+  "geo_ecef_drift_m": 9.5873716772152128E-6,
+  "positive_motor_work": 250.61023824339696
+}

@@ -1,0 +1,258 @@
+{
+  "pid": {
+    "controller": "PID",
+    "final_error_deg": 1.0312126858552314E-7,
+    "final_relative_rate": 9.6660447316559244E-14,
+    "tail_rms_error_deg": 1.0540939381205874E-7,
+    "integrated_angle_error": 33.43685175357686,
+    "torque_squared_integral": 0.14080670361031614,
+    "max_motor_torque": [
+      0.06053970439043771,
+      0.010568332029629632,
+      0.042133455662245974
+    ],
+    "max_wheel_speed": [
+      151.2949206004831,
+      27.071157703642744,
+      105.32854210788093
+    ],
+    "max_wheel_momentum": [
+      2.1786405456101092,
+      0.389819796643632,
+      1.51672810045971
+    ],
+    "quaternion_norm_error": 3.3933056364787717E-10,
+    "angular_momentum_balance_error": 4.7794244581532871E-10,
+    "orbit_relative_energy_drift": 1.2656542480726785E-14,
+    "geo_ecef_drift_m": 9.5873716772152128E-6,
+    "positive_motor_work": 250.61023824339696
+  },
+  "lqr": {
+    "controller": "LQR",
+    "final_error_deg": 4.0438034160085255E-9,
+    "final_relative_rate": 4.1506686050474219E-15,
+    "tail_rms_error_deg": 4.1350291414972116E-9,
+    "integrated_angle_error": 24.944159230683567,
+    "torque_squared_integral": 0.0731432484531616,
+    "max_motor_torque": [
+      0.04345919105192058,
+      0.0075867083341732639,
+      0.030246343733344051
+    ],
+    "max_wheel_speed": [
+      112.23320711266985,
+      20.108418802907703,
+      78.137373054829965
+    ],
+    "max_wheel_momentum": [
+      1.6161535190006717,
+      0.28955758924630148,
+      1.1251762858580137
+    ],
+    "quaternion_norm_error": 1.4376888568534696E-10,
+    "angular_momentum_balance_error": 2.0548405070471928E-10,
+    "orbit_relative_energy_drift": 8.6856422054637505E-10,
+    "geo_ecef_drift_m": 0.011515521404654694,
+    "positive_motor_work": 137.73861658906742
+  },
+  "full_geo_orbit": {
+    "controller": "PID",
+    "final_error_deg": 1.1749356652184998E-7,
+    "final_relative_rate": 5.7635041887318633E-14,
+    "tail_rms_error_deg": 1.162599608915396E-7,
+    "integrated_angle_error": 33.436952559126667,
+    "torque_squared_integral": 0.14080685263887555,
+    "max_motor_torque": [
+      0.06053970439043771,
+      0.010568332029629632,
+      0.042133455662245974
+    ],
+    "max_wheel_speed": [
+      151.2949206004831,
+      27.071157703642744,
+      105.32854210788093
+    ],
+    "max_wheel_momentum": [
+      2.1786405456101092,
+      0.389819796643632,
+      1.51672810045971
+    ],
+    "quaternion_norm_error": 3.3933056364787717E-10,
+    "angular_momentum_balance_error": 4.7794244581532871E-10,
+    "orbit_relative_energy_drift": 2.4524163810824007E-9,
+    "geo_ecef_drift_m": 0.081513557912521711,
+    "positive_motor_work": 250.66623745120592
+  },
+  "inclined_eccentric": {
+    "controller": "PID",
+    "final_error_deg": 5.3624710327781573E-8,
+    "final_relative_rate": 1.6546500341355047E-13,
+    "tail_rms_error_deg": 5.6913001949088981E-8,
+    "integrated_angle_error": 82.499065056747938,
+    "torque_squared_integral": 1.0920604756686414,
+    "max_motor_torque": [
+      0.19847156884849912,
+      0.0065568605929997676,
+      0.0597236490291788
+    ],
+    "max_wheel_speed": [
+      496.90653684335308,
+      18.993598435080507,
+      149.75415321535166
+    ],
+    "max_wheel_momentum": [
+      7.1554331621295546,
+      0.27350483899862887,
+      2.1564533380659059
+    ],
+    "quaternion_norm_error": 1.5211959469851877E-9,
+    "angular_momentum_balance_error": 2.501492550315187E-9,
+    "orbit_relative_energy_drift": 3.7858605139717838E-13,
+    "geo_ecef_drift_m": 1.8421507255714715E+6,
+    "positive_motor_work": 1947.522122001805
+  },
+  "conservation": {
+    "controller": "PID",
+    "final_error_deg": 0.0891643884549175,
+    "final_relative_rate": 3.1114692257644716E-6,
+    "tail_rms_error_deg": 0.32913456373750455,
+    "integrated_angle_error": 35.320696910691886,
+    "torque_squared_integral": 0.20920592878388092,
+    "max_motor_torque": [
+      0.0714084627762469,
+      0.015637007538331409,
+      0.053777994526132418
+    ],
+    "max_wheel_speed": [
+      187.4948283763618,
+      45.583002324401619,
+      145.10608781362285
+    ],
+    "max_wheel_momentum": [
+      2.6999191292798472,
+      0.65639014096805681,
+      2.0895246758528256
+    ],
+    "quaternion_norm_error": 5.6749760446450637E-10,
+    "angular_momentum_balance_error": 1.4333267673286925E-9,
+    "orbit_relative_energy_drift": 5.6621374255882984E-15,
+    "geo_ecef_drift_m": 7.3379708839923918E-8,
+    "positive_motor_work": 425.36086429975711
+  },
+  "saturation": {
+    "controller": "PID",
+    "final_error_deg": 0.015669747582161254,
+    "final_relative_rate": 5.4682472907878944E-7,
+    "tail_rms_error_deg": 0.056033826845553046,
+    "integrated_angle_error": 352.26847630304661,
+    "torque_squared_integral": 0.023883725298119378,
+    "max_motor_torque": [
+      0.0050000000528782609,
+      0.0050000000528782609,
+      0.0050000000528782609
+    ],
+    "max_wheel_speed": [
+      135.71808361531731,
+      32.458040930266876,
+      109.6788146047318
+    ],
+    "max_wheel_momentum": [
+      1.95433481097425,
+      0.46738978632416545,
+      1.5793718167714961
+    ],
+    "quaternion_norm_error": 1.7246359895750629E-10,
+    "angular_momentum_balance_error": 2.2470916704694747E-10,
+    "orbit_relative_energy_drift": 1.0147438445073931E-13,
+    "geo_ecef_drift_m": 1.1402370590254895E-6,
+    "positive_motor_work": 227.47481273690681
+  },
+  "speed_protection": {
+    "controller": "PID",
+    "final_error_deg": 4.8393150376066965,
+    "final_relative_rate": 0.00014514454209702126,
+    "tail_rms_error_deg": 6.7790324508525757,
+    "integrated_angle_error": 29.607453314726683,
+    "torque_squared_integral": 0.049808060770340487,
+    "max_motor_torque": [
+      0.011581177099697989,
+      0.011184257786674626,
+      0.042225603982726671
+    ],
+    "max_wheel_speed": [
+      627.81510553650037,
+      20.848021005226471,
+      123.99890706875009
+    ],
+    "max_wheel_momentum": [
+      9.0405373899725721,
+      0.30020685771607969,
+      1.7855813222312846
+    ],
+    "quaternion_norm_error": 5.1120663258075183E-11,
+    "angular_momentum_balance_error": 1.8409891834009828E-9,
+    "orbit_relative_energy_drift": 5.88418203051333E-15,
+    "geo_ecef_drift_m": 1.2219860752565208E-7,
+    "positive_motor_work": 175.73156554096266
+  },
+  "local": {
+    "PID": {
+      "poles": {
+        "real": [
+          -10.028075512937525,
+          -0.0099625432204318229,
+          -0.0099625432204318229,
+          -0.0019994006216103835
+        ],
+        "imag": [
+          0,
+          0.000705448406287779,
+          -0.000705448406287779,
+          0
+        ]
+      },
+      "margins": {
+        "GainMargin": [
+          0.0653011002452462,
+          null
+        ],
+        "GMFrequency": [
+          0.0030160687460927343,
+          null
+        ],
+        "PhaseMargin": 73.718863974437028,
+        "PMFrequency": 0.022376493533483449,
+        "DelayMargin": 57.499486917308012,
+        "DMFrequency": 0.022376493533483449,
+        "Stable": true
+      },
+      "lower_gain_boundary": 0.065301088755560135,
+      "upper_gain_boundary": null
+    },
+    "LQR": {
+      "poles": [
+        -9.9799698995780091,
+        -0.010332111268803394,
+        -0.009697989153186681
+      ],
+      "margins": {
+        "GainMargin": [
+          0,
+          null
+        ],
+        "GMFrequency": [
+          0,
+          null
+        ],
+        "PhaseMargin": 76.227470432735387,
+        "PMFrequency": 0.020581677920923729,
+        "DelayMargin": 64.641004714456656,
+        "DMFrequency": 0.020581677920923729,
+        "Stable": true
+      },
+      "lower_gain_boundary": 0,
+      "upper_gain_boundary": null
+    }
+  },
+  "passed": true
+}
