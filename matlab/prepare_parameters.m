@@ -5,21 +5,18 @@ if nargin==0 || isempty(p)
         root=fileparts(fileparts(mfilename('fullpath')));
         load_system(fullfile(root,[model '.slx']));
     end
-    p=getVariable(get_param(model,'ModelWorkspace'),'constants');
-    selector=Simulink.ID.getFullName([model ':58']);
-    gravity=Simulink.ID.getFullName([model ':186']);
-    mode=str2double(get_param(selector,'Value'));
-    assert(any(mode==[0 1]),'В блоке выбора регулятора задай 1 (ПИД) или 0 (LQR).');
-    controllers={'LQR','PID'};
-    p.controller=controllers{mode+1};
-    p.earth.mu=str2double(get_param(gravity,'Value'));
+    p=read_constants(model);
     p.stop_time=str2double(get_param(model,'StopTime'));
     p.max_step=str2double(get_param(model,'MaxStep'));
-    q_source=Simulink.ID.getFullName([model ':187']);
-    w_source=Simulink.ID.getFullName([model ':188']);
-    p.initial.quaternion=str2num(get_param(q_source,'Value'),'Evaluation','restricted');
-    p.initial.body_rate=str2num(get_param(w_source,'Value'),'Evaluation','restricted');
+    p.initial.attitude_frame='orbital';
+    p.initial.rate_frame='orbital';
+    p.initial.rpy=deg2rad([5;-4;3]);
+    p.initial.angular_rate=zeros(3,1);
 end
+if ~isfield(p.wheels,'taper')
+    p.wheels.taper=0.05;
+end
+assert(all(p.wheels.taper(:)>0 & p.wheels.taper(:)<=1),'Зона снижения момента должна быть в (0, 1].');
 assert(isfinite(p.earth.mu) && p.earth.mu>0,'Параметр μ должен быть положительным.');
 p.initial.rpy=p.initial.rpy(:);
 p.initial.angular_rate=p.initial.angular_rate(:);
@@ -33,7 +30,8 @@ assert(p.sat.mass>0 && isequal(size(p.sat.J),[3 3]));
 assert(all(isfinite(p.sat.J),'all') && norm(p.sat.J-p.sat.J','fro')<1e-10);
 assert(all(eig(p.sat.J)>0),'Satellite inertia must be positive definite.');
 assert(p.wheels.mass>p.wheels.rotor_mass && p.wheels.rotor_mass>0);
-assert(all([p.wheels.radius p.wheels.thickness p.wheels.max_speed p.wheels.max_torque p.wheels.motor_time]>0));
+assert(all([p.wheels.radius;p.wheels.thickness;p.wheels.max_speed(:); ...
+    p.wheels.max_torque(:);p.wheels.motor_time(:)]>0));
 e=p.orbit.eccentricity;assert(e>=0 && e<1);
 switch p.orbit.mode
     case 'GEO'
@@ -101,7 +99,13 @@ assert(wn>0 && z>0 && b>0 && p.tuning.antiwindup_time>0);
 p.Kp=(wn^2+2*z*wn*b)*J;p.Kd=(2*z*wn+b)*J;p.Ki=b*wn^2*J;
 p.Kaw=-(p.Ki\eye(3))/p.tuning.antiwindup_time;
 A=[zeros(3) eye(3);zeros(3,6)];B=[zeros(3);J\eye(3)];
-p.LQR_Q=blkdiag(wn^4*(J'*J),(4*z^2-2)*wn^2*(J'*J));
+if ~isfield(p,'lqr')
+    p.lqr.wn=wn;
+    p.lqr.zeta=z;
+end
+wL=p.lqr.wn;
+zL=p.lqr.zeta;
+p.LQR_Q=blkdiag(wL^4*(J'*J),(4*zL^2-2)*wL^2*(J'*J));
 p.LQR_R=eye(3);
 assert(all(eig(p.LQR_Q)>=0),'LQR tuning requires zeta >= sqrt(0.5).');
 if exist('lqr','file')~=2,error('Control:Toolbox','Control System Toolbox is required for LQR design.');end
@@ -110,6 +114,30 @@ p.pid_poles=roots([1 2*z*wn+b wn^2+2*z*wn*b b*wn^2]);
 assert(any(strcmp(p.controller,{'PID','LQR'})));
 p.pid_enabled=strcmp(p.controller,'PID');
 assert(numel(p.initial.angular_rate)==3 && numel(p.initial.rpy)==3);
-assert(all(abs(p.initial.wheel_speed)<p.wheels.max_speed));
+assert(all(abs(p.initial.wheel_speed)<p.wheels.max_speed(:)));
 assert(p.max_step>0 && p.stop_time>0);
+end
+
+function p=read_constants(model)
+% Метки блоков совпадают с полями структуры для анализа.
+blocks=find_system(model,'BlockType','Constant');
+p=struct();
+for k=1:numel(blocks)
+    tag=get_param(blocks{k},'Tag');
+    if isempty(tag),continue;end
+    fields=strsplit(tag,'.');
+    value=str2num(get_param(blocks{k},'Value'),'Evaluation','restricted');
+    assert(~isempty(value) && all(isfinite(value),'all'),'Проверьте блок %s.',blocks{k});
+    parent=get_param(blocks{k},'Parent');
+    axisIndex=find(strcmp(get_param(parent,'Name'),{'Ротор X','Ротор Y','Ротор Z'}));
+    if isempty(axisIndex)
+        p=setfield(p,fields{:},value);
+    else
+        p.(fields{1}).(fields{2})(axisIndex,1)=value;
+    end
+end
+controllers={'LQR','PID'};
+orbits={'GEO','altitude','semimajor'};
+p.controller=controllers{p.controller+1};
+p.orbit.mode=orbits{p.orbit.mode};
 end

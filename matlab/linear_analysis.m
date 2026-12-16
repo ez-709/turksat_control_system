@@ -1,9 +1,12 @@
 function analysis=linear_analysis(p,show_figures)
 if nargin<1,p=prepare_parameters();end
 if nargin<2,show_figures=true;end
-w=p.tuning.wn;z=p.tuning.zeta;b=p.tuning.integral_pole;t=p.wheels.motor_time;
+w=p.tuning.wn;z=p.tuning.zeta;b=p.tuning.integral_pole;t=p.wheels.motor_time(1);
+if any(p.wheels.motor_time~=t)
+    warning('Постоянные времени различаются. Частотный анализ показан для оси X.');
+end
 d=2*z*w+b;k=w^2+2*z*w*b;i=b*w^2;c=1+t/p.tuning.antiwindup_time;
-Lpid=tf([d k i],[t c 0 0 0]);Llqr=tf([2*z*w w^2],[t 1 0 0]);
+Lpid=tf([d k i],[t c 0 0 0]);Llqr=tf([2*p.lqr.zeta*p.lqr.wn p.lqr.wn^2],[t 1 0 0]);
 analysis.PID.poles=pole(feedback(Lpid,1));analysis.LQR.poles=pole(feedback(Llqr,1));
 analysis.PID.margins=allmargin(Lpid);analysis.LQR.margins=allmargin(Llqr);
 analysis.PID.lower_gain_boundary=c^2*i/(c*d*k-t*k^2);

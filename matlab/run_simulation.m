@@ -10,13 +10,29 @@ Simulink.fileGenControl('set','CacheFolder',cache_folder, ...
 model='Turksat_control_system';
 if ~bdIsLoaded(model),load_system(fullfile(root,[model '.slx']));end
 in=Simulink.SimulationInput(model);
-in=in.setVariable('p',p,'Workspace',model);
 in=in.setModelParameter('InitFcn','','StopFcn','','ReturnWorkspaceOutputs','on', ...
     'StopTime',num2str(p.stop_time,17),'MaxStep',num2str(p.max_step,17));
-in=in.setBlockParameter(Simulink.ID.getFullName([model ':58']),'Value',num2str(p.pid_enabled));
-in=in.setBlockParameter(Simulink.ID.getFullName([model ':186']),'Value',num2str(p.earth.mu,17));
-in=in.setBlockParameter(Simulink.ID.getFullName([model ':187']),'Value',mat2str(p.q0,17));
-in=in.setBlockParameter(Simulink.ID.getFullName([model ':188']),'Value',mat2str(p.w0,17));
+% Передаём настройки только на время данного прогона.
+settings=p;
+settings.initial.quaternion=p.q0;
+settings.initial.body_rate=p.w0;
+settings.controller=double(p.pid_enabled);
+settings.orbit.mode=find(strcmp(p.orbit.mode,{'GEO','altitude','semimajor'}));
+if ~isfield(settings.initial,'motor'),settings.initial.motor=zeros(3,1);end
+if ~isfield(settings.initial,'integral'),settings.initial.integral=zeros(3,1);end
+blocks=find_system(model,'BlockType','Constant');
+for k=1:numel(blocks)
+    tag=get_param(blocks{k},'Tag');
+    if isempty(tag),continue;end
+    fields=strsplit(tag,'.');
+    value=getfield(settings,fields{:});
+    parent=get_param(blocks{k},'Parent');
+    axisIndex=find(strcmp(get_param(parent,'Name'),{'Ротор X','Ротор Y','Ротор Z'}));
+    if ~isempty(axisIndex) && ~isscalar(value)
+        value=value(axisIndex);
+    end
+    in=in.setBlockParameter(blocks{k},'Value',mat2str(value,17));
+end
 out=sim(in);
 r=analyze_control(out,p,show_figures,folder);
 end

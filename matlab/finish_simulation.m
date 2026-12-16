@@ -1,5 +1,5 @@
 function finish_simulation(model)
-p=getVariable(get_param(model,'ModelWorkspace'),'p');
+p=prepare_parameters();
 ts=evalin('base','control_q');
 if ts.Time(end)<p.stop_time-1e-6,warning('Control:Stopped','Simulation stopped before final time.');return;end
 names={'q','w','h','motor','speed','orbit','request','integral'};

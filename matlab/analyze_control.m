@@ -36,7 +36,7 @@ balance=momentum_eci-momentum_eci(1,:);
 
 % control_motor хранит момент ротора после вычета трения.
 rotor_torque=r.motor;
-motor_torque=rotor_torque+p.wheels.friction*r.speed;
+motor_torque=rotor_torque+r.speed.*p.wheels.friction(:)';
 r.metrics.controller=p.controller;
 r.metrics.final_error_deg=r.error_deg(end);
 r.metrics.final_relative_rate=norm(relative_rate(end,:));
