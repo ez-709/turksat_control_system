@@ -1,10 +1,13 @@
 function r=analyze_control(out,p,show_figures,folder)
 root=fileparts(fileparts(mfilename('fullpath')));
 dest=fullfile(root,'results',folder);if ~isfolder(dest),mkdir(dest);end
-names={'q','w','h','motor','speed','orbit','request','integral'};
+names={'q','w','h','motor','speed','orbit','request','integral','active','thruster','disturbance'};
 for k=1:numel(names)
     ts=out.(['control_' names{k}]);data=squeeze(ts.Data);
     if size(data,1)~=numel(ts.Time),data=data';end
+    if numel(ts.Time)==1 && numel(out.control_q.Time)>1
+        data=repmat(data(:)',numel(out.control_q.Time),1);
+    end
     r.(names{k})=data;
 end
 t=out.control_q.Time;
@@ -13,6 +16,7 @@ N=numel(t);
 attitude_error=zeros(N,1);
 pointing=zeros(N,1);
 momentum_eci=zeros(N,3);
+external_eci=zeros(N,3);
 relative_rate=zeros(N,3);
 ecef=zeros(N,3);
 for k=1:N
@@ -23,6 +27,7 @@ for k=1:N
     attitude_error(k)=2*atan2(norm(qe(2:4)),abs(qe(1)));
     target=quat_matrix(ref(1:4));pointing(k)=acos(max(-1,min(1,dot(R(:,1),target(:,1)))));
     momentum_eci(k,:)=(R*(p.assembly.J_body*r.w(k,:)'+r.h(k,:)'))';
+    external_eci(k,:)=(R*(r.thruster(k,:)+r.disturbance(k,:))')';
     relative_rate(k,:)=r.w(k,:)-(R'*ref(5:7))';
     a=-p.earth.rotation*t(k);C=[cos(a) -sin(a) 0;sin(a) cos(a) 0;0 0 1];
     ecef(k,:)=(C*r.orbit(k,1:3)')';
@@ -32,7 +37,8 @@ r.pointing_deg=rad2deg(pointing);
 r.relative_rate=relative_rate;
 r.inertial_momentum=momentum_eci;
 r.ecef=ecef;
-balance=momentum_eci-momentum_eci(1,:);
+r.external_impulse=cumtrapz(t,external_eci);
+balance=momentum_eci-momentum_eci(1,:)-r.external_impulse;
 
 % control_motor хранит момент ротора после вычета трения.
 rotor_torque=r.motor;
@@ -60,6 +66,9 @@ save(fullfile(dest,'trajectory.mat'),'r','p');
 T=array2table([t r.q r.w r.speed r.motor r.error_deg r.pointing_deg r.orbit], ...
     'VariableNames',{'time_s','q0','qx','qy','qz','wx','wy','wz','wheel_x','wheel_y','wheel_z', ...
     'net_mx','net_my','net_mz','error_deg','pointing_deg','rx','ry','rz','vx','vy','vz'});
+T.unloading=r.active;
+T.thruster_Nm=r.thruster;
+T.disturbance_Nm=r.disturbance;
 writetable(T,fullfile(dest,'signals.csv'));
 fid=fopen(fullfile(dest,'metrics.json'),'w');fprintf(fid,'%s',jsonencode(r.metrics,PrettyPrint=true));fclose(fid);
 vis='off';if show_figures,vis='on';end
@@ -71,7 +80,13 @@ nexttile;semilogy(t,max(r.error_deg,1e-9));grid on;ylabel('Ошибка орие
 nexttile;plot(t,relative_rate);grid on;ylabel('Относительная скорость, рад/с');legend('X','Y','Z');
 nexttile;plot(t,-rotor_torque);grid on;ylabel('Реакция на корпус, Н·м');
 nexttile;plot(t,r.speed*60/(2*pi));grid on;ylabel('Скорость роторов, об/мин');
-nexttile([1 2]);plot(t,r.h);grid on;ylabel('Кинетический момент роторов, Н·м·с');xlabel('Время, с');
+if any(r.active(:)) || any(r.disturbance(:))
+    nexttile;plot(t,r.thruster);grid on;ylabel('Момент ДУ, Н·м');xlabel('Время, с');
+    nexttile;plot(t,r.h);yline([-7.24 7.24],'--r');yline([-1.81 1.81],':k');
+else
+    nexttile([1 2]);plot(t,r.h);
+end
+grid on;ylabel('Кинетический момент роторов, Н·м·с');xlabel('Время, с');
 axes_list=findall(f,'Type','axes');
 for j=1:numel(axes_list)
     set(axes_list(j),'Color','w','XColor','k','YColor','k','GridColor',[.65 .65 .65]);
